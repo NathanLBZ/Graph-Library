@@ -1,0 +1,58 @@
+classDiagram 
+    class Noeud {
+        -etiquette : int
+    }
+    class Arete {
+        -noeud1 : Noeud 
+        -noeud2 : Noeud 
+    }
+    class AretePondere {
+        -noeud1 : Noeud 
+        -noeud2 : Noeud 
+        -poids : int
+    }
+    class AreteOriente {
+        -noeud1 : Noeud 
+        -noeud2 : Noeud 
+    }
+
+    Arete <|-- AretePondere
+    Arete <|-- AreteOriente
+
+    class Graph {
+        -aretes : array[] Arete
+        -noeud : array[] Arete
+
+        +ajouterNoeud(etiquete)
+        +ajouterArete(Arete a)
+        +listNoeuds()
+        +listArretes()
+        +loadListeAretes("file")
+        +loadListeAdjacence("file)
+        +DFS()
+        +BFS()
+        +degre(Noeud n)
+        +dijstra()
+        +neighbors(Noeud n)
+    }
+
+    class GraphOriente{
+
+    }
+    class GraphPondere{
+        +ajouterNoeud(Noeud n)
+        +ajouterArete(Arete a)
+        +listNoeuds()
+        +listArretes()
+        +loadListeAretes("file")
+        +loadListeAdjacence("file)
+        +DFS()
+        +BFS()
+        +degre(Noeud n)
+        +dijstra()
+        +neighbors(Noeud n)
+    }
+
+
+    Graph <|-- GraphOriente
+    Graph <|-- GraphPondere
