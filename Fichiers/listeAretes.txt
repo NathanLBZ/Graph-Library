@@ -1,5 +1,0 @@
-Noeud|A Noeud|B
-Noeud|B Noeud|C
-Noeud|C Noeud|D
-Noeud|D Noeud|E
-Noeud|A Noeud|D

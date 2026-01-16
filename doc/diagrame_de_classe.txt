@@ -1,58 +1,174 @@
 classDiagram 
     class Noeud {
-        -etiquette : int
+        -etiquette : Object
+        +Noeud(etiq: Object)
+        +getNoeud() Object
+        +toString() String
+        +equals(o: Object) boolean
+        +hashCode() int
     }
     class Arete {
-        -noeud1 : Noeud 
-        -noeud2 : Noeud 
+        -noeudA : Noeud
+        -noeudB : Noeud
+        +Arete(a: Noeud, b: Noeud)
+        +getNoeudA() Noeud
+        +getNoeudB() Noeud
+        +equals(o: Object) boolean
+        +hashCode() int
+        +toString() String
     }
     class AretePondere {
-        -noeud1 : Noeud 
-        -noeud2 : Noeud 
         -poids : int
+        +AretePondere(a: Noeud, b: Noeud, p: int)
+        +getPoids() int
+        +toString() String
+        +equals(o: Object) boolean
+        +hashCode() int
     }
     class AreteOriente {
-        -noeud1 : Noeud 
-        -noeud2 : Noeud 
+        +AreteOriente(a: Noeud, b: Noeud)
+        +equals(o: Object) boolean
+        +hashCode() int
+        +toString() String
+    }
+    class AreteOrientePondere {
+        -arrPonderee : AretePondere
+        +AreteOrientePondere(a: Noeud, b: Noeud, poids: int)
+        +getPoids() int
+        +toString() String
     }
 
-    Arete <|-- AretePondere
-    Arete <|-- AreteOriente
 
     class Graph {
-        -aretes : array[] Arete
-        -noeud : array[] Arete
-
-        +ajouterNoeud(etiquete)
-        +ajouterArete(Arete a)
-        +listNoeuds()
-        +listArretes()
-        +loadListeAretes("file")
-        +loadListeAdjacence("file)
-        +DFS()
-        +BFS()
-        +degre(Noeud n)
-        +dijstra()
-        +neighbors(Noeud n)
+        #listeNoeuds : List~Noeud~
+        #listeAretes : List~Arete~
+        +Graph()
+        +nbNoeuds() int
+        +nbAretes() int
+        +noeudEstPresent(n: Noeud) boolean
+        +ajouterNoeud(n: Noeud) boolean
+        +areteEstPresente(a: Arete) boolean
+        +ajouterArete(n1: Noeud, n2: Noeud) boolean
+        +ajouterArete(a: Arete) boolean
+        +listeNoeuds() List~Noeud~
+        +listeAretes() List~Arete~
+        +afficheNoeuds() void
+        +afficheAretes() void
+        +degre(n: Noeud) int
+        +neighbors(n: Noeud) List~Noeud~
+        +DFSrec(n: Noeud, e: List) List~Noeud~
+        +DFS(n: Noeud) List~Noeud~
+        +BFS(n: Noeud) List~Noeud~
+        +dijkstra(nDep: Noeud, nArr: Noeud) List~Noeud~
     }
 
-    class GraphOriente{
-
-    }
-    class GraphPondere{
-        +ajouterNoeud(Noeud n)
-        +ajouterArete(Arete a)
-        +listNoeuds()
-        +listArretes()
-        +loadListeAretes("file")
-        +loadListeAdjacence("file)
-        +DFS()
-        +BFS()
-        +degre(Noeud n)
-        +dijstra()
-        +neighbors(Noeud n)
+    class GraphOriente {
+        +GraphOriente()
+        +ajouterArete(n1: Noeud, n2: Noeud) boolean
+        +ajouterArete(a: AreteOriente) boolean
+        +afficheAretes() void
+        +degreEntrant(n: Noeud) int
+        +degreSortant(n: Noeud) int
+        +neighborsEntrant(n: Noeud) List~Noeud~
+        +neighborsSortant(n: Noeud) List~Noeud~
+        +DFSrec(n: Noeud, e: List) List~Noeud~
     }
 
+    class GraphPondere {
+        +GraphPondere()
+        +getPoids(n1: Noeud, n2: Noeud) int
+        +afficheAretes() void
+        +ajouterArete(n1: Noeud, n2: Noeud, poids: int) boolean
+        +degre(n: Noeud) int
+        +dijkstra(nDep: Noeud, nArr: Noeud) List~Noeud~
+    }
 
-    Graph <|-- GraphOriente
-    Graph <|-- GraphPondere
+    class GraphOrientePondere {
+        -graphOrr : GraphOriente
+        -graphPond : GraphPondere
+        +GraphOrientePondere()
+        +listeAretes() List~Arete~
+        +nbNoeuds() int
+        +nbAretes() int
+        +noeudEstPresent(n: Noeud) boolean
+        +ajouterNoeud(n: Noeud) boolean
+        +areteEstPresente(a: AreteOrientePondere) boolean
+        +ajouterArete(a: AreteOrientePondere) boolean
+        +neighborsEntrant(n: Noeud) List~Noeud~
+        +dijkstra(nDep: Noeud, nArr: Noeud) List~Noeud~
+    }
+
+    class Couple {
+        -dist : int
+        -u : Noeud
+        +Couple(d: int, n: Noeud)
+        +getDist() int
+        +setDist(d: int) void
+        +getNoeud() Noeud
+        +setNoeud(n: Noeud) void
+        +compareTo(autre: Couple) int
+    }
+
+    class Client {
+        -nom : String
+        +Client(nomD: String)
+        +toString() String
+        +getNom() String
+    }
+    
+    class Depot {
+        -nom : String
+        +Depot(nomD: String)
+        +toString() String
+        +getNom() String
+    }
+    
+    class Restaurant {
+        -nom : String
+        +Restaurant(nomD: String)
+        +toString() String
+        +getNom() String
+    }
+
+    class SafeLogistics {
+        -g : GraphOrientePondere
+        +SafeLogistics()
+        +planDelivery(start: Depot, pickup: Restaurant, dropoff: Client) void
+    }
+    
+    class GraphOrientePondere {
+        -graphOrr : GraphOriente
+        -graphPond : GraphPondere
+    }
+    
+    class Depot {
+        -nom : String
+    }
+    
+    class Restaurant {
+        -nom : String
+    }
+    
+    class Client {
+        -nom : String
+    }
+    
+    Noeud ..|> Serializable
+    Arete ..|> Serializable
+    AreteOriente --> Arete
+    AreteOrientePondere --> AreteOriente
+    AretePondere --> Arete
+
+    Client ..|> Serializable
+    Depot ..|> Serializable
+    Restaurant ..|> Serializable
+    Couple ..|> Comparable
+
+    Graph ..|> Serializable
+    GraphOriente --> Graph
+    GraphOrientePondere --> Graph
+    GraphPondere --> Graph
+
+    Couple ..|> Serializable
+
+    SafeLogistics *-- GraphOrientePondere
