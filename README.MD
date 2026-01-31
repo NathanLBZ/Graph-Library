@@ -42,21 +42,17 @@ Exécuter l'application principale :
 mvn exec:java
 ```
 
-Exécuter les tests :
-
-```bash
-mvn test
-```
-
-Créer un package JAR :
-
-```bash
-mvn clean package
-```
-
 ## Description
 
 SafeLogistics est une application d'optimisation de trajets de livraison utilisant la théorie des graphes et l'algorithme de Dijkstra pour calculer les chemins les plus courts.
+
+## Documentation
+
+La documentation javadoc est disponible dans le dossier doc
+
+```bash
+xdg-open doc/javadoc/apidocs/index.html
+```
 
 ## 📊 Exemple de Fonctionnement
 

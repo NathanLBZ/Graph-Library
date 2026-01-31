@@ -9,13 +9,32 @@ import Graphs.GraphOrientePondere;
 import Nodes.Noeud;
 import Entities.*;
 
+/**
+ * Application de planification de livraison sécurisée.
+ * Permet de planifier des itinéraires de livraison optimisés en utilisant un graphe orienté pondéré.
+ *
+ * @author GraphLibrary
+ * @version 1.0
+ */
 public class SafeLogistics {
+    /** Graphe orienté pondéré représentant le réseau de livraison */
     GraphOrientePondere g;
 
+    /**
+     * Construit une instance de SafeLogistics.
+     */
     public SafeLogistics() {
         this.g = new GraphOrientePondere(); 
     }
 
+    /**
+     * Planifie une livraison optimisée d'un dépôt via un restaurant vers un client.
+     * Calcule les chemins les plus courts et la distance totale.
+     *
+     * @param start le dépôt de départ
+     * @param pickup le restaurant d'enlèvement
+     * @param dropoff le client de livraison
+     */
     public void planDelivery(Depot start, Restaurant pickup, Client dropoff) {
         AtomicInteger distance = new AtomicInteger();
         AtomicInteger distTot = new AtomicInteger();
@@ -39,7 +58,12 @@ public class SafeLogistics {
         System.out.println("\nLa distance totale parcourue est de " + distTot + "km");
     } 
 
-
+    /**
+     * Méthode principale pour tester SafeLogistics.
+     * Crée un réseau de livraison, ajoute des nœuds et des arêtes, puis teste les livraisons.
+     *
+     * @param args arguments de la ligne de commande (inutilisés)
+     */
     public static void main(String[] args) {
         SafeLogistics Entreprise = new SafeLogistics();
 
@@ -86,5 +110,14 @@ public class SafeLogistics {
         System.out.println(" ");
         
         Entreprise.planDelivery(Amazon, kfc, Client);
+
+        // Tests additionnels avec NetworkAnalyser
+        System.out.println("\n\n=== TESTS DU NETWORK ANALYSER ===\n");
+        NetworkAnalyser analyser = new NetworkAnalyser(Entreprise.g);
+
+        // Test 1 : isConnected()
+        System.out.println("--- Test 1 : isConnected() ---");
+        boolean connected = analyser.isConnected();
+        System.out.println("Le graphe est-il connexe ? " + (connected ? "OUI" : "NON"));
     }
 }

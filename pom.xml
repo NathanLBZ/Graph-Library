@@ -25,6 +25,20 @@
                     <mainClass>SafeLogistics.SafeLogistics</mainClass>
                 </configuration>
             </plugin>
+            <!-- Plugin Javadoc -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <outputDirectory>${project.basedir}/doc/javadoc</outputDirectory>
+                    <reportOutputDirectory>${project.basedir}/doc/javadoc</reportOutputDirectory>
+                    <docencoding>UTF-8</docencoding>
+                    <charset>UTF-8</charset>
+                    <encoding>UTF-8</encoding>
+                    <sourcepath>${project.basedir}/src/main/java</sourcepath>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
